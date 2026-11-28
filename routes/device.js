@@ -106,7 +106,6 @@ router.post('/edit/:id', async (req, res, next) => {
 router.get('/delete/:id', async (req, res, next) => {
     try {
         // EXTRA CODE: deleteOne removes the device with this _id.
-        // The slides use remove() (MongoDB slide 71), which newer Mongoose no longer has;
         // deleteOne is its replacement. Source: Mongoose documentation (https://mongoosejs.com)
         await Device.deleteOne({ _id: req.params.id });
         res.redirect('/devices');
